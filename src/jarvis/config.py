@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from ipaddress import ip_address
 from urllib.parse import urlsplit
 
+DEFAULT_MODEL_THREADS = min(8, os.cpu_count() or 1)
+
 
 @dataclass(frozen=True, slots=True)
 class JarvisConfig:
@@ -28,7 +30,7 @@ class JarvisConfig:
     llama_cpp_server_path: str | None = None
     llama_cpp_model_path: str | None = None
     llama_cpp_context_size: int = 4096
-    llama_cpp_threads: int = 8
+    llama_cpp_threads: int = DEFAULT_MODEL_THREADS
     llama_cpp_gpu_layers: int | None = None
     local_model_autostart: bool = False
     max_agent_steps: int = 3

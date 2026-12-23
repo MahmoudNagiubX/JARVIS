@@ -3,6 +3,8 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -580,6 +582,18 @@ class ModelGatewayAndAgentTests(unittest.IsolatedAsyncioTestCase):
         gateway = ModelGateway(JarvisConfig(environment="live-workstation", model_provider="llama_cpp"))
         with self.assertRaisesRegex(ModelProviderError, "llama_cpp_runtime_not_configured"):
             await gateway.generate(LLMRequest("r", (LLMMessage(LLMRole.USER, "x"),)))
+
+    def test_default_threads_fit_a_small_processor(self) -> None:
+        code = (
+            "import os; os.cpu_count = lambda: 2\n"
+            "from jarvis.config import JarvisConfig\n"
+            "from jarvis.desktop.config import DesktopProductConfig\n"
+            "print(JarvisConfig.from_env().llama_cpp_threads, DesktopProductConfig().model_threads)\n"
+        )
+        environment = {key: value for key, value in os.environ.items() if key != "JARVIS_LLAMA_CPP_THREADS"}
+        environment["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+        result = subprocess.run([sys.executable, "-c", code], env=environment, capture_output=True, text=True, check=True)
+        self.assertEqual(result.stdout.split(), ["2", "2"])
 
     async def test_config_reads_local_runtime_without_enabling_it_by_default(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

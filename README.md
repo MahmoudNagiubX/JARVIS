@@ -67,7 +67,7 @@ python -m jarvis --text "hello JARVIS"
 | `python -m jarvis --text "..."` | Sends one message |
 | `python -m jarvis --serve --port 8787` | Starts the local API |
 
-Until you connect a language model, JARVIS answers with a test reply. If your processor has only a few threads and JARVIS reports a thread count error, set `$env:JARVIS_LLAMA_CPP_THREADS = "2"`.
+Until you connect a language model, JARVIS answers with a test reply. The local model uses up to 8 processor threads; set `JARVIS_LLAMA_CPP_THREADS` to change that.
 
 See [Running JARVIS](docs/RUNNING_JARVIS.md) for the API addresses and settings.
 

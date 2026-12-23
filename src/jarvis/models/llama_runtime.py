@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlsplit
 
-from ..config import validate_loopback_http_origin
+from ..config import DEFAULT_MODEL_THREADS, validate_loopback_http_origin
 
 
 class LlamaRuntimeState(StrEnum):
@@ -37,7 +37,7 @@ class LlamaCppRuntimeConfig:
     endpoint: str
     model_alias: str = "jarvis-local-qwen"
     context_size: int = 4096
-    threads: int = 8
+    threads: int = DEFAULT_MODEL_THREADS
     gpu_layers: int | None = None
     ready_timeout_seconds: float = 30.0
 
